@@ -1,0 +1,162 @@
+/*
+==============================================================
+      _   ___     ___    ____   ____ ____  ___ ____ _____
+     | | / \ \   / / \  / ___| / ___|  _ \|_ _|  _ \_   _|
+  _  | |/ _ \ \ / / _ \ \___ \| |   | |_) || || |_) || |
+ | |_| / ___ \ V / ___ \ ___) | |___|  _ < | ||  __/ | |
+  \___/_/   \_\_/_/   \_\____/ \____|_| \_\___|_|    |_|
+
+  WHAT HAPPENS WHEN YOU TAP
+==============================================================
+
+  In this file, from top to bottom:
+  1. Find things     get the parts we need from index.html
+  2. Move            swipe, arrow button and arrow keys
+  3. Helpers         write text, tap a card and replay a movement
+  4. Cards 1 to 4   What is quarantine?
+  5. Quiz           check each answer
+  6. Play again     start at the first card
+==============================================================
+*/
+
+const feed = document.querySelector("#feed");
+const cards = [...document.querySelectorAll("section")];
+const dots = [...document.querySelectorAll("#dots i")];
+const nextButton = document.querySelector("#next-button");
+const [first, second, third, fourth, question] = cards;
+const wantsLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let currentCard = 0;
+let stuckTimer;
+let scrollTimer;
+
+function goToCard(number) {
+  const safeNumber = Math.max(0, Math.min(cards.length - 1, number));
+  const startCard = currentCard;
+  const scrollThere = () => {
+    cards[safeNumber].scrollIntoView({ behavior: wantsLessMotion.matches ? "auto" : "smooth" });
+  };
+  const scrollAgainIfStuck = () => {
+    if (currentCard === startCard) scrollThere();
+  };
+  if (feed.contains(document.activeElement)) feed.focus({ preventScroll: true });
+  clearTimeout(stuckTimer);
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(scrollThere, 50);
+  stuckTimer = setTimeout(scrollAgainIfStuck, 600);
+}
+
+function showCard(number) {
+  if (currentCard !== number) resetCard(cards[currentCard]);
+  currentCard = number;
+  cards[number].classList.add("seen");
+  dots.forEach((dot, index) => dot.classList.toggle("on", index === number));
+  nextButton.hidden = number === cards.length - 1;
+  nextButton.classList.toggle("ready", cards[number].classList.contains("done"));
+}
+
+function finishCard(card) {
+  card.classList.add("done");
+  if (cards[currentCard] === card) nextButton.classList.add("ready");
+}
+
+const cardWatcher = new IntersectionObserver((changes) => {
+  changes.forEach((change) => {
+    if (change.isIntersecting) showCard(cards.indexOf(change.target));
+  });
+}, { root: feed, threshold: 0.51 });
+
+cards.forEach((card) => cardWatcher.observe(card));
+
+nextButton.addEventListener("click", () => goToCard(currentCard + 1));
+
+addEventListener("keydown", (event) => {
+  const steps = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
+  if (!steps[event.key]) return;
+  event.preventDefault();
+  goToCard(currentCard + steps[event.key]);
+});
+
+function writeText(card, text) {
+  card.querySelector("p").textContent = text;
+}
+
+function replayMovement(element, className) {
+  element.classList.remove(className);
+  void getComputedStyle(element).animationName;
+  element.classList.add(className);
+}
+
+function tapCard(card, text) {
+  card.classList.add("tapped");
+  card.classList.remove("box-closed");
+  const scene = card.querySelector(".scene");
+  if (scene) replayMovement(scene, "hop");
+  writeText(card, text);
+  finishCard(card);
+}
+
+const originalCards = cards.map((card) => card.cloneNode(true));
+
+function resetCard(card) {
+  const original = originalCards[cards.indexOf(card)];
+  card.className = original.className;
+  delete card.dataset.side;
+  if (card !== cards[5]) card.replaceChildren(...original.cloneNode(true).childNodes);
+}
+
+function choose(card, button) {
+  card.dataset.side = button.dataset.side;
+  card.querySelectorAll("button[data-side]").forEach((choice) => {
+    choice.setAttribute("aria-pressed", choice === button);
+  });
+}
+
+first.addEventListener("click", (event) => {
+  if (!event.target.closest("button") || first.classList.contains("done")) return;
+  tapCard(first, "Let's keep it separate.");
+});
+
+second.addEventListener("click", (event) => {
+  if (!event.target.closest("button") || second.classList.contains("done")) return;
+  tapCard(second, "The item is kept apart.");
+});
+
+third.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  choose(third, button);
+  button.classList.add("tried");
+  const messages = ["Move it away from other files.", "Limit what it can do.", "Check the warning carefully."];
+  writeText(third, messages[button.dataset.side]);
+  if (third.querySelectorAll(".tried").length === 3) {
+    if (!third.classList.contains("done")) writeText(third, "Isolation helps limit potential harm.");
+    finishCard(third);
+  }
+});
+
+fourth.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  choose(fourth, button);
+  button.classList.add("tried");
+  const messages = ["Keeps the item isolated.", "Removes the item."];
+  writeText(fourth, messages[button.dataset.side]);
+  if (fourth.querySelectorAll(".tried").length === 2) {
+    finishCard(fourth);
+  }
+});
+
+question.addEventListener("click", (event) => {
+  const answer = event.target.closest(".answers button");
+  if (!answer) return;
+  if (answer.id !== "right-answer") replayMovement(answer, "wrong");
+  question.querySelector("#right-answer").classList.add("right");
+  tapCard(question, answer.dataset.feedback);
+});
+
+document.querySelector("#play-again").addEventListener("click", () => {
+  cards.forEach(resetCard);
+  goToCard(0);
+});
+
+showCard(0);

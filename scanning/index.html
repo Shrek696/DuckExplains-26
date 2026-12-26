@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        Which file needs attention?
+  5. Card 2        Scan = a check for possible threats
+  6. Card 3        What kinds of scans exist?
+  7. Card 4        What is an offline scan?
+  8. Card 5        Which scan usually checks more locations?
+  9. Card 6        Scans check for possible threats
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a scan? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a scan?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="inspector" viewBox="0 -26 240 236"><use href="#duck" x="0" y="-26" width="240" height="236"/><path d="M97 41Q99 24 104 8Q108 -9 124 -11Q133 -12 141 -6Q151 -14 163 -10Q176 -6 179 10Q182 24 184 39Q140 25 97 41Z" fill="#cf8a48"/><path d="M141 -6Q151 -14 163 -10Q176 -6 179 10Q182 24 184 39Q165 31 150 30Q148 10 141 -6Z" fill="#000" opacity=".17"/><path d="M100 28Q140 12 182 26L184 40Q140 26 97 42Z" fill="#24262d"/><path d="M80 46Q74 41 82 37Q140 14 200 36Q209 40 203 45Q198 48 190 45Q140 29 92 47Q84 50 80 46Z" fill="#cf8a48"/><path d="M80 46Q80 43 86 42Q140 23 197 41Q202 43 203 45Q198 48 190 45Q140 29 92 47Q84 50 80 46Z" fill="#000" opacity=".17"/><path d="M111 12Q113 -1 122 -3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5" opacity=".6"/><g transform="translate(127 6) scale(0.27)"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#35edb0" stroke="#0b0d14" stroke-width="10" stroke-linejoin="round"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/></g></symbol>
+    <symbol id="desktop" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="66" rx="9" fill="#fff"/><rect x="11" y="15" width="78" height="52" rx="3" fill="#3f8cff"/><path d="M41 74H59L64 90H36Z" fill="#b9bcc4"/><path d="M28 92H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M11 54Q40 38 89 52V64Q89 67 86 67H14Q11 67 11 64Z" fill="#fff" opacity=".22"/><g transform="translate(16 19) scale(0.17)"><path d="M6 26Q6 16 16 16H38L48 28H84Q94 28 94 38V78Q94 88 84 88H16Q6 88 6 78Z" fill="#6cb8e0"/><path d="M6 42H94V78Q94 88 84 88H16Q6 88 6 78Z" fill="#a8e0ff"/><path d="M6 72C30 78 70 78 94 72V78Q94 88 84 88H16Q6 88 6 78Z" fill="#000" opacity=".13"/></g><g transform="translate(16 39) scale(0.17)"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M27 22H50" fill="none" stroke="#3f8cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 40H71M27 54H71M27 68H58" fill="none" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="30" y="59" width="40" height="6" rx="3" fill="#fff"/><circle cx="36" cy="62" r="1.7" fill="#ff4438"/><circle cx="43" cy="62" r="1.7" fill="#ffd91a"/><circle cx="50" cy="62" r="1.7" fill="#4fdc6b"/></symbol>
+    <symbol id="desktop-safe" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="66" rx="9" fill="#fff"/><rect x="11" y="15" width="78" height="52" rx="3" fill="#33285f"/><path d="M41 74H59L64 90H36Z" fill="#b9bcc4"/><path d="M28 92H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="24" r="1.6" fill="#fff" opacity=".7"/><circle cx="29" cy="50" r="1.6" fill="#fff" opacity=".7"/><circle cx="24" cy="38" r="1.6" fill="#fff" opacity=".7"/><circle cx="78" cy="26" r="1.6" fill="#fff" opacity=".7"/><circle cx="72" cy="53" r="1.6" fill="#fff" opacity=".7"/><circle cx="81" cy="42" r="1.6" fill="#fff" opacity=".7"/><g transform="translate(33 23) scale(0.36)"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#42ed9d"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/><path d="M20 45V26Q30 25 38 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M30 50L45 65L71 35" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+    <symbol id="desktop-off" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="66" rx="9" fill="#fff"/><rect x="11" y="15" width="78" height="52" rx="3" fill="#24262d"/><path d="M41 74H59L64 90H36Z" fill="#b9bcc4"/><path d="M28 92H72" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M61 34A13 13 0 1 0 63 43" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5"/><path d="M65 26V38H53Z" fill="#fff"/></symbol>
+    <symbol id="homework" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M26 22H50" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3f8cff" stroke-width="7"/><path d="M26 40H70M26 54H52M26 68H42" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b9bcc4" stroke-width="6"/><g transform="rotate(40 64 64)"><rect x="57" y="36" width="14" height="38" fill="#ffd91a"/><rect x="64" y="36" width="7" height="38" fill="#000" opacity=".13"/><rect x="57" y="28" width="14" height="10" rx="4" fill="#ff5a9d"/><path d="M57 74H71L64 86Z" fill="#eab474"/><path d="M61 81H67L64 86Z" fill="#24262d"/></g></symbol>
+    <symbol id="picture" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><rect x="23" y="34" width="52" height="42" rx="5" fill="#3fd8ff"/><circle cx="62" cy="45" r="6" fill="#ffd91a"/><path d="M23 71L38 50L51 65L58 58L75 72Q74 76 70 76H28Q23 76 23 71Z" fill="#ff3d7f"/><path d="M26 21H48" fill="none" stroke="#3f8cff" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="package-doc" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M26 21H48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3f8cff" stroke-width="7"/><g transform="translate(24 31) scale(0.5)"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="#cf8a48"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></g></symbol>
+    <symbol id="folder" viewBox="0 0 100 100"><path d="M6 26Q6 16 16 16H38L48 28H84Q94 28 94 38V78Q94 88 84 88H16Q6 88 6 78Z" fill="#6cb8e0"/><path d="M6 42H94V78Q94 88 84 88H16Q6 88 6 78Z" fill="#a8e0ff"/><path d="M6 72C30 78 70 78 94 72V78Q94 88 84 88H16Q6 88 6 78Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="folder-back" viewBox="0 0 100 100"><path d="M6 26Q6 16 16 16H38L48 28H84Q94 28 94 38V88H6Z" fill="#6cb8e0"/></symbol>
+    <symbol id="folder-front" viewBox="0 0 100 100"><path d="M2 50H98L92 82Q91 90 83 90H17Q9 90 8 82Z" fill="#a8e0ff"/><path d="M6 76Q50 84 94 76L92 82Q91 90 83 90H17Q9 90 8 82Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="magnifier" viewBox="0 0 100 100"><path d="M64 64L90 90" stroke="#ff8a1f" stroke-width="15" stroke-linecap="round"/><circle cx="40" cy="40" r="31" fill="#3fd8ff" fill-opacity=".25" stroke="#fff" stroke-width="10"/><path d="M24 38C25 30 31 24 38 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="glow" viewBox="0 0 100 100"><circle cx="40" cy="40" r="40" fill="#45cbff" opacity=".2"/><circle cx="40" cy="40" r="39" fill="none" stroke="#45cbff" stroke-width="2" opacity=".45"/><path d="M64 64L90 90" stroke="#ff8a1f" stroke-width="15" stroke-linecap="round"/><circle cx="40" cy="40" r="31" fill="#45cbff" fill-opacity=".38" stroke="#fff" stroke-width="10"/><path d="M24 38C25 30 31 24 38 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="beam" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H92V100H0Z" fill="#45cbff" opacity=".1"/><path d="M34 0H92V100H34Z" fill="#45cbff" opacity=".14"/><path d="M64 0H92V100H64Z" fill="#45cbff" opacity=".2"/><path d="M88 0H100V100H88Z" fill="#45cbff"/><path d="M92 0H96V100H92Z" fill="#fff"/></symbol>
+    <symbol id="progress" viewBox="0 0 100 100"><rect x="4" y="36" width="92" height="28" rx="14" fill="#fff"/><rect x="8" y="40" width="84" height="20" rx="10" fill="#24262d"/></symbol>
+    <symbol id="progress-fill" viewBox="0 0 100 100"><rect x="8" y="40" width="84" height="20" rx="10" fill="#45cbff"/><path d="M18 46H60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="warning" viewBox="0 0 100 100"><path d="M50 12L92 86H8Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="12" stroke-linejoin="round"/><path d="M8 78Q50 88 92 78L97 86Q97 92 92 92H8Q3 92 3 86Z" fill="#000" opacity=".17"/><path d="M50 36V60" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="77" r="6.500" fill="#0b0d14"/></symbol>
+    <symbol id="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#4fdc6b"/><path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ff4438"/><circle cx="50" cy="50" r="34" fill="#fff"/><path d="M50 28V51L64 60" fill="none" stroke="#24262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is a scan?">
+
+  <section id="card-1">
+    <h1>Which file needs attention?</h1>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#inspector" x="0" y="127" width="137" height="134.7"/></g><use href="#homework" x="110" y="44" width="96" height="96"/><use href="#picture" x="206" y="44" width="96" height="96"/><use href="#package-doc" x="302" y="44" width="96" height="96"/><g class="before"><use href="#magnifier" x="61" y="90" width="120" height="120"/></g><g class="after"><g class="inspect"><use href="#glow" x="303" y="75" width="115" height="115"/></g></g>
+    </svg>
+    <button class="action-btn">Check examples</button>
+    <p aria-live="polite">Homework, picture or package?</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Scan = a check for possible threats</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#inspector" x="0" y="84" width="157" height="154.3"/></g><use href="#folder-back" x="147" y="0" width="248" height="248"/><use href="#homework" x="164" y="57" width="72" height="72"/><use href="#picture" x="236" y="57" width="72" height="72"/><use href="#package-doc" x="308" y="57" width="72" height="72"/><use href="#folder-front" x="147" y="0" width="248" height="248"/><g class="after"><g class="sweep"><use href="#beam" x="301" y="30" width="72" height="172"/></g><g class="pop-in" style="--wait:0.85s"><use href="#warning" x="298" y="66" width="78" height="78"/></g><use href="#progress" x="199" y="165" width="146" height="146"/><g class="fill"><use href="#progress-fill" x="199" y="165" width="146" height="146"/></g></g><text class="number-word" style="fill:#45cbff" x="81" y="261" font-size="24">Simulation</text>
+    </svg>
+    <button class="action-btn">Show scan</button>
+    <p aria-live="polite">Simulation only</p>
+  </section>
+
+  <section id="card-3">
+    <h2>What kinds of scans exist?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clock" x="0" y="0" width="100" height="100"/></svg><b>Quick</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#magnifier" x="0" y="0" width="100" height="100"/></svg><b>Full</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#folder" x="0" y="0" width="100" height="100"/></svg><b>Custom</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#inspector" x="100" y="34" width="200" height="196.6"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#inspector" x="0" y="102" width="135" height="132.7"/></g><g class="selected"><use href="#folder" x="140" y="40" width="84" height="84"/><g class="pop-in" style="--wait:0.0s"><use href="#check" x="184" y="85" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="226" y="40" width="84" height="84"/><g class="pop-in" style="--wait:0.11s"><use href="#check" x="270" y="85" width="43" height="43"/></g></g><g class="dim"><use href="#folder" x="312" y="40" width="84" height="84"/></g><g class="dim"><use href="#folder" x="140" y="132" width="84" height="84"/></g><g class="dim"><use href="#folder" x="226" y="132" width="84" height="84"/></g><g class="dim"><use href="#folder" x="312" y="132" width="84" height="84"/></g><g class="slide-in" style="--from-x:0px;--from-y:-48px;--wait:0s"><use href="#glow" x="66" y="104" width="101" height="101"/></g></g>
+      <g class="option still o1"><g class="hopper"><use href="#inspector" x="0" y="102" width="135" height="132.7"/></g><g class="selected"><use href="#folder" x="140" y="40" width="84" height="84"/><g class="pop-in" style="--wait:0.0s"><use href="#check" x="184" y="85" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="226" y="40" width="84" height="84"/><g class="pop-in" style="--wait:0.11s"><use href="#check" x="270" y="85" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="312" y="40" width="84" height="84"/><g class="pop-in" style="--wait:0.22s"><use href="#check" x="356" y="85" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="140" y="132" width="84" height="84"/><g class="pop-in" style="--wait:0.33s"><use href="#check" x="184" y="177" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="226" y="132" width="84" height="84"/><g class="pop-in" style="--wait:0.44s"><use href="#check" x="270" y="177" width="43" height="43"/></g></g><g class="selected"><use href="#folder" x="312" y="132" width="84" height="84"/><g class="pop-in" style="--wait:0.55s"><use href="#check" x="356" y="177" width="43" height="43"/></g></g><g class="slide-in" style="--from-x:0px;--from-y:-48px;--wait:0s"><use href="#glow" x="66" y="104" width="101" height="101"/></g></g>
+      <g class="option still o2"><g class="hopper"><use href="#inspector" x="0" y="102" width="135" height="132.7"/></g><g class="dim"><use href="#folder" x="140" y="40" width="84" height="84"/></g><g class="dim"><use href="#folder" x="226" y="40" width="84" height="84"/></g><g class="dim"><use href="#folder" x="312" y="40" width="84" height="84"/></g><g class="dim"><use href="#folder" x="140" y="132" width="84" height="84"/></g><g class="selected"><use href="#folder" x="226" y="132" width="84" height="84"/><g class="pop-in" style="--wait:0.25s"><use href="#check" x="270" y="177" width="43" height="43"/></g></g><g class="dim"><use href="#folder" x="312" y="132" width="84" height="84"/></g><g class="slide-in" style="--from-x:0px;--from-y:-48px;--wait:0s"><use href="#glow" x="66" y="104" width="101" height="101"/></g></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>What is an offline scan?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#inspector" x="0" y="78" width="143" height="140.6"/></g><use href="#desktop" x="144" y="4" width="250" height="250"/><g class="after"><g class="restart"><use href="#desktop-off" x="144" y="4" width="250" height="250"/></g><g class="outside"><use href="#desktop-safe" x="144" y="4" width="250" height="250"/><use href="#homework" x="217" y="107" width="35" height="35"/><use href="#picture" x="252" y="107" width="35" height="35"/><use href="#package-doc" x="287" y="107" width="35" height="35"/><g class="sweep"><use href="#beam" x="300" y="24" width="51" height="121"/></g></g><g class="pop-in" style="--wait:2.65s"><use href="#check" x="307" y="151" width="78" height="78"/></g></g>
+    </svg>
+    <button class="action-btn">Show example</button>
+    <p aria-live="polite">Some products offer this option.</p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Which scan usually checks more locations?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#folder" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#magnifier" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#warning" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="right-answer" data-feedback="Right! It usually checks more locations.">Full scan</button>
+      <button id="wrong-answer" data-feedback="Nope. Quick scans focus on common locations.">Quick scan</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#magnifier" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Scans check for possible threats</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../real-time/index.html">Next: What is real-time protection?</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>Even full scans can miss threats.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

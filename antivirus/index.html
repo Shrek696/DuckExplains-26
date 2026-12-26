@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck wants to protect its computer
+  5. Card 2        Antivirus = software that helps detect malware
+  6. Card 3        What can antivirus do?
+  7. Card 4        Firewall or antivirus?
+  8. Card 5        Does antivirus guarantee complete protection?
+  9. Card 6        Antivirus helps detect and handle malware
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is antivirus? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is antivirus?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="inspector" viewBox="0 -26 240 236"><use href="#duck" x="0" y="-26" width="240" height="236"/><path d="M97 41Q99 24 104 8Q108 -9 124 -11Q133 -12 141 -6Q151 -14 163 -10Q176 -6 179 10Q182 24 184 39Q140 25 97 41Z" fill="#cf8a48"/><path d="M141 -6Q151 -14 163 -10Q176 -6 179 10Q182 24 184 39Q165 31 150 30Q148 10 141 -6Z" fill="#000" opacity=".17"/><path d="M100 28Q140 12 182 26L184 40Q140 26 97 42Z" fill="#24262d"/><path d="M80 46Q74 41 82 37Q140 14 200 36Q209 40 203 45Q198 48 190 45Q140 29 92 47Q84 50 80 46Z" fill="#cf8a48"/><path d="M80 46Q80 43 86 42Q140 23 197 41Q202 43 203 45Q198 48 190 45Q140 29 92 47Q84 50 80 46Z" fill="#000" opacity=".17"/><path d="M111 12Q113 -1 122 -3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5" opacity=".6"/><g transform="translate(127 6) scale(0.27)"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#35edb0" stroke="#0b0d14" stroke-width="10" stroke-linejoin="round"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/></g></symbol>
+    <symbol id="guard" viewBox="0 -26 240 236"><use href="#duck" x="0" y="-26" width="240" height="236"/><path d="M100 40Q98 24 90 12Q84 0 98 -6Q138 -24 182 -8Q194 -3 188 10Q180 24 179 38Q140 24 100 40Z" fill="#3f8cff"/><path d="M100 40Q98 24 94 17Q140 4 185 15Q180 26 179 38Q140 24 100 40Z" fill="#000" opacity=".17"/><path d="M99 28Q139 11 181 26L179 42Q140 27 101 43Z" fill="#1f3157"/><path d="M128 35Q160 27 180 34Q198 38 207 49Q200 54 190 52Q162 43 134 48Q127 42 128 35Z" fill="#24262d"/><path d="M146 37Q168 34 184 41" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M101 4Q112 -3 126 -6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M145 -9Q152 -4 161 -4V7Q161 19 145 26Q129 19 129 7V-4Q138 -4 145 -9Z" fill="#ffd91a"/><path d="M145 -1L148 5L154 6L149.5 10.5L151 17L145 13.5L139 17L140.5 10.5L136 6L142 5Z" fill="#fff"/></symbol>
+    <symbol id="laptop" viewBox="0 0 100 100"><path d="M22 14H78Q86 14 86 22V72H14V22Q14 14 22 14Z" fill="#fff"/><rect x="20" y="20" width="60" height="46" rx="3" fill="#24262d"/><path d="M2 72H98V76Q98 86 88 86H12Q2 86 2 76Z" fill="#b9bcc4"/><path d="M2 78H98Q97 86 88 86H12Q3 86 2 78Z" fill="#000" opacity=".17"/><path d="M40 72H60V73Q60 77 56 77H44Q40 77 40 73Z" fill="#7d8798"/></symbol>
+    <symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#35edb0" opacity=".12"/><circle cx="50" cy="50" r="46" fill="none" stroke="#35edb0" stroke-width="4"/><path d="M50 4A46 46 0 0 1 96 50M50 96A46 46 0 0 1 4 50" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="4" opacity=".6"/></symbol>
+    <symbol id="doc" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M27 22H50" fill="none" stroke="#3f8cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 40H71M27 54H71M27 68H58" fill="none" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="homework" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M26 22H50" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3f8cff" stroke-width="7"/><path d="M26 40H70M26 54H52M26 68H42" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b9bcc4" stroke-width="6"/><g transform="rotate(40 64 64)"><rect x="57" y="36" width="14" height="38" fill="#ffd91a"/><rect x="64" y="36" width="7" height="38" fill="#000" opacity=".13"/><rect x="57" y="28" width="14" height="10" rx="4" fill="#ff5a9d"/><path d="M57 74H71L64 86Z" fill="#eab474"/><path d="M61 81H67L64 86Z" fill="#24262d"/></g></symbol>
+    <symbol id="picture" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><rect x="23" y="34" width="52" height="42" rx="5" fill="#3fd8ff"/><circle cx="62" cy="45" r="6" fill="#ffd91a"/><path d="M23 71L38 50L51 65L58 58L75 72Q74 76 70 76H28Q23 76 23 71Z" fill="#ff3d7f"/><path d="M26 21H48" fill="none" stroke="#3f8cff" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="package-doc" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M26 21H48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3f8cff" stroke-width="7"/><g transform="translate(24 31) scale(0.5)"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="#cf8a48"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></g></symbol>
+    <symbol id="suspicious" viewBox="0 0 100 100"><path d="M22 4H62L84 26V86L72 96L60 86L49 96L38 86L26 96L14 86V12Q14 4 22 4Z" fill="#ff7171"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#fff" opacity=".6"/><path d="M14 75Q49 83 84 75V86L72 96L60 86L49 96L38 86L26 96L14 86Z" fill="#000" opacity=".17"/><path d="M27 22H48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="7" opacity=".7"/><path d="M27 42L34 36L41 42L48 36L55 42L62 36L69 42M27 58L34 52L41 58L48 52L55 58" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5.5"/></symbol>
+    <symbol id="parcel" viewBox="0 0 100 100"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="#cf8a48"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></symbol>
+    <symbol id="magnifier" viewBox="0 0 100 100"><path d="M64 64L90 90" stroke="#ff8a1f" stroke-width="15" stroke-linecap="round"/><circle cx="40" cy="40" r="31" fill="#3fd8ff" fill-opacity=".25" stroke="#fff" stroke-width="10"/><path d="M24 38C25 30 31 24 38 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="glow" viewBox="0 0 100 100"><circle cx="40" cy="40" r="40" fill="#45cbff" opacity=".2"/><circle cx="40" cy="40" r="39" fill="none" stroke="#45cbff" stroke-width="2" opacity=".45"/><path d="M64 64L90 90" stroke="#ff8a1f" stroke-width="15" stroke-linecap="round"/><circle cx="40" cy="40" r="31" fill="#45cbff" fill-opacity=".38" stroke="#fff" stroke-width="10"/><path d="M24 38C25 30 31 24 38 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="bug" viewBox="0 0 100 100"><path d="M24 46L8 36M22 62L5 62M26 76L11 88M76 46L92 36M78 62L95 62M74 76L89 88M42 20L34 6M58 20L66 6" stroke="#ff8a8f" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="30" r="17" fill="#0b0d14" stroke="#fff" stroke-width="3"/><circle cx="43" cy="26" r="5" fill="#fff"/><circle cx="57" cy="26" r="5" fill="#fff"/><path d="M50 36C70 36 80 48 80 64C80 82 66 93 50 93C34 93 20 82 20 64C20 48 30 36 50 36Z" fill="#ff4438"/><path d="M50 38V92" stroke="#0b0d14" stroke-width="4"/><circle cx="35" cy="56" r="6" fill="#0b0d14"/><circle cx="65" cy="56" r="6" fill="#0b0d14"/><circle cx="37" cy="76" r="5" fill="#0b0d14"/><circle cx="63" cy="76" r="5" fill="#0b0d14"/></symbol>
+    <symbol id="malware" viewBox="0 0 100 100"><path d="M27 32Q12 20 18 5Q32 8 42 22ZM73 32Q88 20 82 5Q68 8 58 22Z" fill="#c93440"/><path d="M33 88V95M67 88V95" fill="none" stroke="#c93440" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 16C78 16 90 36 90 58C90 80 74 92 50 92C26 92 10 80 10 58C10 36 22 16 50 16Z" fill="#ff626b"/><path d="M11 66Q50 86 89 66C86 84 72 92 50 92C28 92 14 84 11 66Z" fill="#000" opacity=".17"/><circle cx="35" cy="48" r="12" fill="#fff"/><circle cx="65" cy="48" r="12" fill="#fff"/><circle cx="38" cy="50" r="5.500" fill="#0b0d14"/><circle cx="62" cy="50" r="5.500" fill="#0b0d14"/><path d="M22 33L42 39M78 33L58 39" fill="none" stroke="#0b0d14" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 67H66Q63 81 50 81Q37 81 34 67Z" fill="#0b0d14"/><path d="M39 67L43.500 74L48 67M52 67L56.500 74L61 67" fill="#fff"/><path d="M19 48Q20 37 26 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></symbol>
+    <symbol id="warning" viewBox="0 0 100 100"><path d="M50 12L92 86H8Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="12" stroke-linejoin="round"/><path d="M8 78Q50 88 92 78L97 86Q97 92 92 92H8Q3 92 3 86Z" fill="#000" opacity=".17"/><path d="M50 36V60" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="77" r="6.500" fill="#0b0d14"/></symbol>
+    <symbol id="shield" viewBox="0 0 100 100"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#35edb0"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/><path d="M20 45V26Q30 25 38 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M30 50L45 65L71 35" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="gate" viewBox="0 0 100 100"><path d="M23 40Q40 38 47 26V88H23M77 40Q60 38 53 26V88H77M23 72H47M53 72H77M31 40V88M39 36V88M61 36V88M69 40V88" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="52" width="18" height="15" rx="4" fill="#ffc247"/><path d="M50 57V61" stroke="#0b0d14" stroke-width="4" stroke-linecap="round"/><path d="M4 26H20V94H4ZM80 26H96V94H80Z" fill="#7d8798"/><path d="M14 26H20V94H14ZM90 26H96V94H90Z" fill="#000" opacity=".17"/><rect x="1" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="19" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="1" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><rect x="77" y="87" width="22" height="9" rx="3" fill="#b9bcc4"/><circle cx="12" cy="11" r="8" fill="#ff8c42"/><circle cx="88" cy="11" r="8" fill="#ff8c42"/><path d="M8 10Q9 7 12 7M84 10Q85 7 88 7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></symbol>
+    <symbol id="qbox" viewBox="0 0 100 100"><path d="M16 24H84V88H16Z" fill="#a8e0ff" opacity=".2"/><path d="M16 24V84M84 24V84" stroke="#a8e0ff" stroke-width="3" opacity=".5"/><path d="M8 28H92V84Q92 94 82 94H18Q8 94 8 84Z" fill="#a8e0ff" opacity=".2"/><path d="M8 28V84Q8 94 18 94H82Q92 94 92 84V28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="4.5"/><path d="M8 82H92V84Q92 94 82 94H18Q8 94 8 84Z" fill="#ff7171"/><path d="M8 88Q50 94 92 86Q91 94 82 94H18Q10 94 8 88Z" fill="#000" opacity=".17"/><path d="M18 40V62M18 71V72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5" opacity=".7"/><rect x="3" y="15" width="94" height="15" rx="6" fill="#ff7171"/><path d="M3 24H97Q97 30 91 30H9Q3 30 3 24Z" fill="#000" opacity=".17"/><path d="M38 15V11Q38 6 43 6H57Q62 6 62 11V15" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b9bcc4" stroke-width="5"/><path d="M12 20H28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="3" opacity=".6"/></symbol>
+    <symbol id="qbox-back" viewBox="0 0 100 100"><path d="M16 24H84V88H16Z" fill="#a8e0ff" opacity=".2"/><path d="M16 24V84M84 24V84" stroke="#a8e0ff" stroke-width="3" opacity=".5"/></symbol>
+    <symbol id="qbox-front" viewBox="0 0 100 100"><path d="M8 28H92V84Q92 94 82 94H18Q8 94 8 84Z" fill="#a8e0ff" opacity=".2"/><path d="M8 28V84Q8 94 18 94H82Q92 94 92 84V28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="4.5"/><path d="M8 82H92V84Q92 94 82 94H18Q8 94 8 84Z" fill="#ff7171"/><path d="M8 88Q50 94 92 86Q91 94 82 94H18Q10 94 8 88Z" fill="#000" opacity=".17"/><path d="M18 40V62M18 71V72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="5" opacity=".7"/></symbol>
+    <symbol id="qlid" viewBox="0 0 100 100"><rect x="3" y="15" width="94" height="15" rx="6" fill="#ff7171"/><path d="M3 24H97Q97 30 91 30H9Q3 30 3 24Z" fill="#000" opacity=".17"/><path d="M38 15V11Q38 6 43 6H57Q62 6 62 11V15" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b9bcc4" stroke-width="5"/><path d="M12 20H28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="3" opacity=".6"/></symbol>
+    <symbol id="lock" viewBox="0 0 100 100"><path d="M29 48V31Q29 9 50 9Q71 9 71 31V48" fill="none" stroke="#b9bcc4" stroke-width="12"/><rect x="14" y="43" width="72" height="53" rx="12" fill="#ffd91a"/><path d="M14 78Q50 90 86 78V84Q86 96 74 96H26Q14 96 14 84Z" fill="#000" opacity=".17"/><path d="M24 62V58Q24 53 29 53H35" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="50" cy="64" r="8" fill="#24262d"/><path d="M50 66V80" stroke="#24262d" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="drop" viewBox="0 0 100 100"><path d="M50 5Q82 46 82 65A32 32 0 0 1 18 65Q18 46 50 5Z" fill="#3fd8ff"/><path d="M33 66Q34 78 45 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is antivirus?">
+
+  <section id="card-1">
+    <h1>The duck wants to protect its computer</h1>
+    <button class="scene-button" aria-label="Tap the laptop">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="0" y="78" width="182" height="178.9"/></g></g><g class="after"><g class="worried"><g class="hopper"><use href="#duck" x="0" y="78" width="182" height="178.9"/></g><use href="#drop" x="42" y="99" width="27" height="27"/><use href="#drop" x="22" y="123" width="20" height="20"/></g><g class="pop-in" style="--wait:0s"><text class="number-word" style="fill:#ffd91a" x="104" y="75" font-size="68">?</text></g></g><use href="#laptop" x="153" y="17" width="245" height="245"/><g class="intro"><use href="#homework" x="201" y="93" width="49" height="49"/><use href="#picture" x="250" y="93" width="49" height="49"/><use href="#package-doc" x="299" y="93" width="49" height="49"/></g><g class="late"><use href="#bug" x="301" y="46" width="74" height="74"/></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the laptop</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Antivirus = software that helps detect malware</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="after"><g class="pop-in" style="--wait:0s"><use href="#ring" x="137" y="1" width="267" height="267"/></g></g><use href="#laptop" x="153" y="17" width="245" height="245"/><use href="#homework" x="201" y="93" width="49" height="49"/><use href="#picture" x="250" y="93" width="49" height="49"/><use href="#package-doc" x="299" y="93" width="49" height="49"/><g class="hopper"><use href="#inspector" x="0" y="85" width="162" height="159.2"/></g><g class="after"><g class="pop-in" style="--wait:0s"><use href="#magnifier" x="81" y="104" width="108" height="108"/></g><g class="pop-in" style="--wait:0.26s"><use href="#shield" x="284" y="135" width="115" height="115"/></g></g>
+    </svg>
+    <button class="action-btn">Show protection</button>
+    <p aria-live="polite">Viruses and spyware are malware.</p>
+  </section>
+
+  <section id="card-3">
+    <h2>What can antivirus do?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#magnifier" x="0" y="0" width="100" height="100"/></svg><b>Detect</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#shield" x="0" y="0" width="100" height="100"/></svg><b>Block</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#qbox" x="0" y="0" width="100" height="100"/></svg><b>Isolate</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#inspector" x="100" y="34" width="200" height="196.6"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#inspector" x="0" y="78" width="182" height="178.9"/></g><use href="#bug" x="205" y="39" width="154" height="154"/><g class="slide-in" style="--from-x:-125px;--from-y:44px;--wait:0s"><use href="#glow" x="207" y="53" width="172" height="172"/></g></g>
+      <g class="option still o1"><g class="hopper"><use href="#inspector" x="0" y="89" width="151" height="148.4"/></g><g class="slide-in" style="--from-x:86px;--from-y:0px;--wait:0s"><use href="#malware" x="239" y="56" width="158" height="158"/></g><g class="pop-in" style="--wait:0s"><use href="#shield" x="129" y="55" width="154" height="154"/></g></g>
+      <g class="option still o2"><g class="hopper"><use href="#inspector" x="0" y="91" width="157" height="154.3"/></g><use href="#qbox-back" x="205" y="42" width="184" height="184"/><g class="slide-in" style="--from-x:-132px;--from-y:-85px;--wait:0s"><use href="#suspicious" x="249" y="97" width="96" height="96"/><use href="#warning" x="270.12" y="131.56" width="58.56" height="58.56"/></g><use href="#qbox-front" x="205" y="42" width="184" height="184"/><g class="slide-in" style="--from-x:0px;--from-y:-62px;--wait:0.5s"><use href="#qlid" x="205" y="42" width="184" height="184"/></g><g class="pop-in" style="--wait:0.92s"><use href="#lock" x="273" y="156" width="52" height="52"/></g></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Firewall or antivirus?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#inspector" x="100" y="34" width="200" height="196.6"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#guard" x="0" y="65" width="178" height="175.0"/></g><g class="slide-in" style="--from-x:-99px;--from-y:0px;--wait:0s"><use href="#parcel" x="162" y="98" width="93" height="93"/></g><use href="#gate" x="212" y="30" width="187" height="187"/></g>
+      <g class="option still o1"><g class="hopper"><use href="#inspector" x="0" y="78" width="182" height="178.9"/></g><use href="#doc" x="182" y="13" width="213" height="213"/><g class="slide-in" style="--from-x:-93px;--from-y:0px;--wait:0s"><use href="#magnifier" x="203" y="75" width="175" height="175"/></g></g>
+    <g class="together"><g class="pop-in" style="--wait:0s"><use href="#gate" x="110" y="3" width="83" height="83"/><use href="#magnifier" x="210" y="3" width="83" height="83"/></g></g></svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Firewall</button>
+      <button data-side="1" aria-pressed="false">Antivirus</button>
+    </div>
+    <p aria-live="polite">Both can protect your device.</p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Does antivirus guarantee complete protection?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#shield" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#malware" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#magnifier" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="wrong-answer" data-feedback="Nope. No protection catches everything.">Yes</button>
+      <button id="right-answer" data-feedback="Right! Other security habits still matter.">No</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#shield" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Antivirus helps detect and handle malware</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../scanning/index.html">Next: What is a scan?</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>Keep backups, update and browse carefully.</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
