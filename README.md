@@ -138,6 +138,7 @@ No real security settings are accessed or changed.
   network traffic, ports, firewall rules and traffic directions
 - [Part 27](https://shrek696.github.io/DuckExplains-27/): social engineering
 - [Part 28 — Advanced IT Reading Challenge](https://shrek696.github.io/DuckExplains-28/)
+- [Part 29 — Ultimate IT Final Exam](https://shrek696.github.io/DuckExplains-29/)
 
 ---
 
