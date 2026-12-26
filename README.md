@@ -136,6 +136,7 @@ No real security settings are accessed or changed.
   decryption, keys, symmetric and asymmetric encryption
 - [Part 25](https://shrek696.github.io/DuckExplains-25/): firewalls,
   network traffic, ports, firewall rules and traffic directions
+- [Part 27](https://shrek696.github.io/DuckExplains-27/): social engineering
 
 ---
 
